@@ -3,24 +3,24 @@
 using  namespace std;
 const int exam_number = 18;
 const int maxPoints = 10;
-int T[maxPoints + 1];	//dynamiczna
+int T[maxPoints + 1];	// score histogram
 
 string whoWin(){
     int algosGrade = 0;
     int bajtekGrade = 0;
 
 
-    for(int i=0; i < exam_number; i++){	//wczytywanie wyniku algosi
+    for(int i=0; i < exam_number; i++){	// read Algosia's scores
         int a;
         cin >>a;
         algosGrade+=a;
-        T[a]++;			//do tablicy o indeksie wynik dodawane jest 1
+        T[a]++;			// add 1 at the index equal to the score
     }
-    for(int i=0; i < exam_number; i++){	//wczytywanie wyniku bajtka
+    for(int i=0; i < exam_number; i++){	// read Bajtek's scores
         int a;
         cin >>a;
-        bajtekGrade+=a;	//do tablicy o indeksie wynik odejmowane jest 1
-        T[a]--;
+        bajtekGrade+=a;
+        T[a]--;			// subtract 1 at the index equal to the score
     }
     if(algosGrade > bajtekGrade)
         return "Algosia";
@@ -28,19 +28,19 @@ string whoWin(){
     else if (bajtekGrade > algosGrade)
         return "Bajtek";
 
-    int indeks = maxPoints;
-    while(indeks >= 0){		//jezeli wynik jest wiekszy od 0 to oznacza ze algosia miala wiecej ocen
-        if (T[indeks] > 0)
+    int index = maxPoints;
+    while(index >= 0){		// a positive value means Algosia had more scores of this value
+        if (T[index] > 0)
             return "Algosia";
 
-        else if(T[indeks] < 0)	//na odwrot
+        else if(T[index] < 0)	// the other way round
             return "Bajtek";
 
-        else			//jak rowne to dalej
-            indeks --;
+        else			// if equal, keep going
+            index --;
     }
 
-    return "remis";
+    return "remis";  // "draw" - required output format
 }
 
 int main(){

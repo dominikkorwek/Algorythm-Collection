@@ -9,10 +9,10 @@ vector<string> queue;
 set<int> rows, cols;
 
 bool checkRow(int row) {
-    if (colorInRows[row].size() == 1) { // Jeśli w mapie jest tylko jeden kolor
+    if (colorInRows[row].size() == 1) { // If there is only one colour in the map
         auto& pair = *(colorInRows[row].begin());
 
-        if (pair.second == cols.size()) { // I jego ilość odpowiada rozmiarowi kolumn
+        if (pair.second == cols.size()) { // and its count equals the number of columns
             return true;
         }
     }
@@ -20,10 +20,10 @@ bool checkRow(int row) {
 }
 
 bool checkCol(int col) {
-    if (colorInCols[col].size() == 1) { // Jeśli w mapie jest tylko jeden kolor
+    if (colorInCols[col].size() == 1) { // If there is only one colour in the map
         auto& pair = *(colorInCols[col].begin());
 
-        if (pair.second == rows.size()) { // I jego ilość odpowiada rozmiarowi wierszy
+        if (pair.second == rows.size()) { // and its count equals the number of rows
             return true;
         }
     }
@@ -31,7 +31,7 @@ bool checkCol(int col) {
 }
 
 void removeRow(int row) {
-    for (int col : cols) { // Usuwamy wpływ tego wiersza na wszystkie kolumny, czyli -1 dla danego koloru w kazdej kolumnie
+    for (int col : cols) { // Remove this row's contribution to every column, i.e. -1 for its colour in each column
         char color = T[row][col];
         colorInCols[col][color]--;
 
@@ -42,7 +42,7 @@ void removeRow(int row) {
 }
 
 void removeCol(int col) {
-    for (int row : rows) { // to co wyzej
+    for (int row : rows) { // same as above
         char color = T[row][col];
         colorInRows[row][color]--;
 
@@ -65,7 +65,7 @@ int main() {
         for (int j = 0; j < m; j++) {
             cin >> T[i][j];
 
-            colorInRows[i][T[i][j]]++; //zliczanie kolorow w wierszach i kolumnach
+            colorInRows[i][T[i][j]]++; // count colours in rows and columns
             colorInCols[j][T[i][j]]++;
         }
     }
@@ -73,7 +73,7 @@ int main() {
         cols.insert(j);		
     }
 
-    vector<int> trash;	//wyrzucenie kolumn lub wierszy
+    vector<int> trash;	// rows or columns to remove
     bool change = true;
     while (change) {
         change = false;

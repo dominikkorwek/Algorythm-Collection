@@ -4,78 +4,78 @@
 
 using namespace std;
 
-vector<pair<int, int>> rozkazy;
+vector<pair<int, int>> commands;
 int K[35];
-char stan[35];
+char state[35];
 int n, m;
 
-void znajdz_jedyny_mozliwy_przedzial() {
-    bool ciag = false;
+void find_only_possible_interval() {
+    bool inRun = false;
     int start = -1;
-    int ostatnijeden = -1;
-    int koniec = n;
+    int lastOne = -1;
+    int end_ = n;
 
     for (int i = 0; i < n; ++i) {
-        if(stan[i] == '1' && !ciag){
+        if(state[i] == '1' && !inRun){
             if(start == -1) {
                 start = i;
-                ciag = true;
+                inRun = true;
             }
             else
                 return;
-        }else if(stan[i] =='0' && ciag){
-            ciag = false;
-            koniec = i - 1;
-        }else if(stan[i] == '1' && ciag){
-            ostatnijeden = i;
+        }else if(state[i] =='0' && inRun){
+            inRun = false;
+            end_ = i - 1;
+        }else if(state[i] == '1' && inRun){
+            lastOne = i;
         }
     }
-    int pierwszyzapytania = start;
+    int firstUnknown = start;
 
     for( int i = start - 1;i>=0;i++){
-        if(stan[i] !='?')
+        if(state[i] !='?')
             i = -1;
-        pierwszyzapytania--;
+        firstUnknown--;
     }
-    int k = ostatnijeden - start + 1;
-    for(int i=0;i<start - pierwszyzapytania;i++){
-        for(int j = 0;j<koniec - ostatnijeden;j++){
+    int k = lastOne - start + 1;
+    for(int i=0;i<start - firstUnknown;i++){
+        for(int j = 0;j<end_ - lastOne;j++){
             K[k+i+j]++;
         }
     }
 }
 
-void rekurencja(int pozycja = 0) {
-    if (pozycja == rozkazy.size()) {
-        znajdz_jedyny_mozliwy_przedzial();
+void recurse(int position = 0) {
+    if (position == commands.size()) {
+        find_only_possible_interval();
         return;
     }
 
-    int a = rozkazy[pozycja].first - 1, b = rozkazy[pozycja].second - 1;
-    if (stan[a] == '?' && stan[b] == '?') {
-        // Rozbijamy na trzy opcje, ale dwie z nich redukujemy do jednej w kontekście modulo 2
-        stan[a] = '0'; stan[b] = '1'; rekurencja(pozycja + 1);
-        stan[a] = '1'; stan[b] = '1'; rekurencja(pozycja + 1);
-        stan[a] = '1'; stan[b] = '0'; // Reset stanu
-    }else if (stan[a] == '?') {
-        stan[a] = 0; rekurencja(pozycja + 1);
-        if(stan[b] == '1'){
-            stan[a] = 1;rekurencja(pozycja + 1);
+    int a = commands[position].first - 1, b = commands[position].second - 1;
+    if (state[a] == '?' && state[b] == '?') {
+        // Split into three options, but two of them reduce to one modulo 2
+        state[a] = '0'; state[b] = '1'; recurse(position + 1);
+        state[a] = '1'; state[b] = '1'; recurse(position + 1);
+        state[a] = '1'; state[b] = '0'; // Reset state
+    }else if (state[a] == '?') {
+        state[a] = 0; recurse(position + 1);
+        if(state[b] == '1'){
+            state[a] = 1;recurse(position + 1);
         }else{
-            stan[b] = 1;rekurencja(pozycja + 1);
+            state[b] = 1;recurse(position + 1);
         }
-    }else if(stan[b] =='?'){
-        stan[b] = 1;rekurencja(pozycja + 1);
-        if(stan[a] == 0){
-            stan[b] = 0;rekurencja(pozycja + 1);
+    }else if(state[b] =='?'){
+        state[b] = 1;recurse(position + 1);
+        if(state[a] == 0){
+            state[b] = 0;recurse(position + 1);
         }
         else{
-            stan[a] = 0;rekurencja(pozycja + 1);
+            state[a] = 0;recurse(position + 1);
         }
     }
-    else if(stan[a] == '1' && stan[b] == '0'){
-        swap(stan[a],stan[b]);
-        rekurencja(pozycja + 1);
+    else if(state[a] == '1' && state[b] == '0'){
+        swap(state[a],state[b]);
+        recurse(position + 1);
     }
 
 }
@@ -87,13 +87,13 @@ int main() {
     for (int i = 0; i < m; i++) {
         int a, b;
         cin >> a >> b;
-        rozkazy.emplace_back(a, b);
+        commands.emplace_back(a, b);
     }
 
-    fill(begin(stan), end(stan), '?');
-    rekurencja();
+    fill(begin(state), end(state), '?');
+    recurse();
 
-    // Wypisujemy wyniki
+    // Print the results
     for (int i = 1; i <= n; i++) {
         cout << K[i] % 2 << " ";
     }

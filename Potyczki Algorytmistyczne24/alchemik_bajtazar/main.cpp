@@ -11,10 +11,10 @@ struct Atom {
 long long r = 0;
 stringstream output;
 
-void addToFirstAtom(vector<Atom>& T) { //z in do graf
+void addToFirstAtom(vector<Atom>& T) { // from the input graph
     unordered_map<int, bool> visited;
 
-    // BFS z pierwszego wierzchołka
+    // BFS from the first vertex
     queue<Atom*> queue;
     queue.push(&T[1]);
     visited[1] = true;
@@ -23,14 +23,14 @@ void addToFirstAtom(vector<Atom>& T) { //z in do graf
         Atom* atom = queue.front();
         queue.pop();
 
-        for (Atom* neighbour : atom->neighbourhood) {//sprawdza neighbourow
-            if (!visited[neighbour->number]) {  //dodaje nie odwiedzone wieszcholki
+        for (Atom* neighbour : atom->neighbourhood) { // check neighbours
+            if (!visited[neighbour->number]) {  // add unvisited vertices
 
                 queue.push(neighbour);
                 visited[neighbour->number] = true;
 
                 int l = neighbour->number;
-                if(T[1].neighbourhood.find(&T[l]) == T[1].neighbourhood.end()){ //laczenie wierzcholkow z 1 jezeli ich nie ma
+                if(T[1].neighbourhood.find(&T[l]) == T[1].neighbourhood.end()){ // connect the vertex to 1 if not connected yet
                     output << "+ 1 " << l << "\n";
                     ++r;
                 }
@@ -39,10 +39,10 @@ void addToFirstAtom(vector<Atom>& T) { //z in do graf
     }
 }
 
-void sekwencjaUsuwania(vector<Atom>& Tback) {//z out do graf
+void removalSequence(vector<Atom>& Tback) { // towards the output graph
     unordered_map<int, bool> visited;
 
-    // BFS z pierwszego wierzchołka
+    // BFS from the first vertex
     queue<Atom*> queue;
     queue.push(&Tback[1]);
     visited[1] = true;
@@ -52,14 +52,14 @@ void sekwencjaUsuwania(vector<Atom>& Tback) {//z out do graf
         Atom* atom = queue.front();
         queue.pop();
 
-        for (Atom* neighbour : atom->neighbourhood) { //sprawdzenie sasuadow
+        for (Atom* neighbour : atom->neighbourhood) { // check neighbours
             if (!visited[neighbour->number]) {
 
                 queue.push(neighbour);
                 visited[neighbour->number] = true;
 
                 int l = neighbour->number;
-                if(Tback[1].neighbourhood.find(&Tback[l]) == Tback[1].neighbourhood.end()){ //laczenie wierzcholkow z 1
+                if(Tback[1].neighbourhood.find(&Tback[l]) == Tback[1].neighbourhood.end()){ // connect the vertex to 1
                     operationDeleteTo1.push_back("- 1 " + to_string(l) + "\n");
                     ++r;
                 }
@@ -93,7 +93,7 @@ int main() {
         T[b].neighbourhood.insert(&T[a]);
     }
 
-    addToFirstAtom(T);    //tworzenie polaczen dla wierzcholka 1
+    addToFirstAtom(T);    // create connections for vertex 1
     cin >> k;
 
 
@@ -110,24 +110,24 @@ int main() {
 
 
         if (T[d].neighbourhood.find(&T[c]) == T[d].neighbourhood.end()){
-            output << "+ " << c << " " << d << "\n";    //dodaje polaczenie
+            output << "+ " << c << " " << d << "\n";    // add connection
             ++r;
         }
     }
 
-    for(int i = 1 ;i <=n ;i++) //usuwa links miedzy wierzcholkami roznymi
+    for(int i = 1 ;i <=n ;i++) // remove links between vertices other than 1
         for(Atom *pAtom : T[i].neighbourhood)
             if(Tback[i].neighbourhood.find(&Tback[pAtom->number]) == Tback[i].neighbourhood.end() &&pAtom->number!=1 ){
 
                 output << "- " << T[i].number << " " << pAtom->number << "\n";
                 ++r;
 
-                Tback[i].neighbourhood.insert(&Tback[pAtom->number]); //dodawanie aby nie powtrzalo sie
+                Tback[i].neighbourhood.insert(&Tback[pAtom->number]); // add it so it is not repeated
                 Tback[pAtom->number].neighbourhood.insert(&Tback[i]);
             }
 
 
-    sekwencjaUsuwania(Tback);   //usuwa links z wierzcholka 1
+    removalSequence(Tback);   // remove links from vertex 1
 
     cout<<r<<"\n";
     cout<<output.str();

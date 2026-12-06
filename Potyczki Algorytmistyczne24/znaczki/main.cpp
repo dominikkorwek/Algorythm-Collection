@@ -4,11 +4,11 @@
 
 using namespace std;
 int T[300000];
-map<int, int> counts;	//mapa counts znaczkow;
+map<int, int> counts;	// stamp counts per type
 
-void posibilities(int ilosc){
-    for(int i = 0; i < ilosc; i++)
-        T[i] += ( (i + 1) * (ilosc/(i + 1) ) );	//dla kazdej counts obliczana jest ilosc znaczkow na osobe
+void possibilities(int amount){
+    for(int i = 0; i < amount; i++)
+        T[i] += ( (i + 1) * (amount/(i + 1) ) );	// for every group size compute the number of stamps handed out
 
 }
 
@@ -25,8 +25,8 @@ int main() {
         counts[element]++;
     }
 
-    for (const auto &pary: counts) {	//eksport counts znaczkow danego typu
-        posibilities( pary.second );
+    for (const auto &entry: counts) {	// process the count of each stamp type
+        possibilities( entry.second );
     }
 
     for(int i=0; i < n; i++){

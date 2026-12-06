@@ -18,28 +18,28 @@ int main() {
         counts[element]++;
     }
 
-    for (const auto &pary: counts)
-        values.push_back(pary.second); //bierzemy sama ilosc wystapien
+    for (const auto &entry: counts)
+        values.push_back(entry.second); // take only the number of occurrences
 
-    sort(values.begin(), values.end());	//sortujemy aby wieksze byly z tylu
+    sort(values.begin(), values.end());	// sort so the larger ones are at the back
 
     int countNumber = values.size();
     int index_min = 0;
-    int index_maks = values.size() - 1;
+    int index_max = values.size() - 1;
 
 
-    while (index_min != index_maks) {	//dopoki mamy ciagi do sprawdzania
-        int ciag_min = values[index_min];
-        int ciag_maks = values[index_maks];
+    while (index_min != index_max) {	// while there are sequences left to check
+        int seq_min = values[index_min];
+        int seq_max = values[index_max];
 
-        if(ciag_min < ciag_maks){
-            values[index_maks] -= values[index_min]; // dodajemy elementy ( zmniejszamy liczbe elementow ktore mozemy dodac)
+        if(seq_min < seq_max){
+            values[index_max] -= values[index_min]; // add elements (decrease the number of elements we can still add)
             index_min++;
             countNumber--;
         }
         else{
-            values[index_min] -= values[index_maks] - 1; //bierzmy kolejny ciag do lidera
-            index_maks--;
+            values[index_min] -= values[index_max] - 1; // take the next sequence for the leader
+            index_max--;
         }
 
     }

@@ -2,48 +2,48 @@
 
 using namespace std;
 
-vector<pair<int,int>> commend;
+vector<pair<int,int>> commands;
 int K[35];
 
-string earlier_sequention(string sequention,int T, int F){
-    string pom = sequention;
-    if(sequention[T] == '1' && sequention[F] == '0')
-        swap(pom[T],pom[F]);
-    return pom;
+string earlier_sequence(string sequence,int T, int F){
+    string tmp = sequence;
+    if(sequence[T] == '1' && sequence[F] == '0')
+        swap(tmp[T],tmp[F]);
+    return tmp;
 }
 
-void posibleToMake(string sequention, int k, reverse_iterator<vector<pair<int, int>>::iterator> it){
-    if(it == commend.rend()){
+void possibleToMake(string sequence, int k, reverse_iterator<vector<pair<int, int>>::iterator> it){
+    if(it == commands.rend()){
         K[k]++;
         return;
     }
 
     int T = it->first - 1 ,F =it->second - 1;
 
-    if(earlier_sequention(sequention,T,F) == sequention)
-        posibleToMake(sequention,k,next(it));
+    if(earlier_sequence(sequence,T,F) == sequence)
+        possibleToMake(sequence,k,next(it));
 
-    if(sequention[T]==sequention[F])
+    if(sequence[T]==sequence[F])
         return;
 
-    string pom = sequention;
-    swap(sequention[T],sequention[F]);
+    string tmp = sequence;
+    swap(sequence[T],sequence[F]);
 
-    if(earlier_sequention(sequention,T,F) == pom)
-        posibleToMake(sequention,k,next(it));
+    if(earlier_sequence(sequence,T,F) == tmp)
+        possibleToMake(sequence,k,next(it));
 }
 
 void generateSequences(int n) {
     for (int k = 2; k <= n-1; ++k) {
-        // Przechodzi przez wszystkie możliwe pozycje bloku "k" jedynek
+        // Go through all possible positions of a block of "k" ones
         for (int start = 0; start <= n - k; ++start) {
-            string sequence(n, '0'); // Tworzy ciąg "0" o długości "n"
-            // Umieszcza blok "k" jedynek w odpowiedniej pozycji
+            string sequence(n, '0'); // Create a string of "0" of length "n"
+            // Place the block of "k" ones at the given position
             for (int j = start; j < start + k; ++j) {
                 sequence[j] = '1';
             }
-            // Wypisuje wygenerowany ciąg
-            posibleToMake(sequence,k,commend.rbegin());
+            // Check the generated sequence
+            possibleToMake(sequence,k,commands.rbegin());
         }
     }
 }
@@ -58,7 +58,7 @@ int main() {
     for(int i=0;i<m;i++){
         int a,b;
         cin>>a>>b;
-        commend.emplace_back(a,b);
+        commands.emplace_back(a,b);
     }
 
     generateSequences(n);

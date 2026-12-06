@@ -12,15 +12,15 @@ bool paintingCount(int w, int h, int index) {
         return 1;
     }
 
-    if(paintings[index] <= h){	//jezeli wysokosc obrazow mniejsza od wysokosci ciany
-        if(paintings[index] <= w){	//to samo dla dlugosci
+    if(paintings[index] <= h){	// if the painting height fits the wall height
+        if(paintings[index] <= w){	// same for the width
 
-            long long countX = w/paintings[index];		//sprawdza ile zmiesci sie obrazow dla szerokosci
-            long long countY = h/paintings[index];		//to samo dal wysokosci
+            long long countX = w/paintings[index];		// how many paintings fit across the width
+            long long countY = h/paintings[index];		// same for the height
 
-            sum+=countX * countY;	//dodaje ilosc obrazow
+            sum+=countX * countY;	// add the number of paintings
 
-            return paintingCount(w - countX * paintings[index],countY * paintings[index],index - 1)	//dzielimy sciane na mniejsze czesci
+            return paintingCount(w - countX * paintings[index],countY * paintings[index],index - 1)	// split the wall into smaller parts
             && paintingCount(w,h - countY * paintings[index],index - 1);
 
         } else
